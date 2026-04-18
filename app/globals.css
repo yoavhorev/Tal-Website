@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface: #f3f7fa;
+  --color-ink: #1b2a32;
+  --color-ink-muted: #4a5f6d;
+  --color-mint: #c5e8d8;
+  --color-sky: #b9daf0;
+  --color-lavender: #d9c9ef;
+  --color-accent-green: #6fa68f;
+  --color-accent-blue: #5c8eb8;
+  --color-accent-purple: #8b76b0;
+  --color-border: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --font-sans: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
+  --font-serif: var(--font-frank), "Frank Ruhl Libre", Georgia, serif;
+  /* Shared field for header + hero (`background-attachment: fixed` alignment) */
+  --gradient-hero-image: linear-gradient(
+    135deg,
+    var(--color-mint) 0%,
+    color-mix(in srgb, var(--color-mint) 72%, var(--color-sky)) 16%,
+    color-mix(in srgb, var(--color-mint) 28%, var(--color-sky)) 34%,
+    var(--color-sky) 50%,
+    color-mix(in srgb, var(--color-sky) 32%, var(--color-lavender)) 66%,
+    color-mix(in srgb, var(--color-sky) 10%, var(--color-lavender)) 82%,
+    var(--color-lavender) 100%
+  );
+}
+
+@theme inline {
+  --font-sans: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
+  --font-serif: var(--font-frank), "Frank Ruhl Libre", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Softer mint → sky → lavender; `continuous` = one viewport field (header + hero) */
+@layer utilities {
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero-image);
+  }
+  .bg-gradient-hero-continuous {
+    background-image: var(--gradient-hero-image);
+    background-attachment: fixed;
+  }
+}
